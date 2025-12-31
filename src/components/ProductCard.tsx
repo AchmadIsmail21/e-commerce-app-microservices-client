@@ -31,7 +31,7 @@ const ProductCard = ({product}:{product:ProductType}) => {
             <Link href={`/products/${product.id}`}>
                 <div className='relative aspect-[2/3]'>
                     <Image 
-                        src={product.images[product.colors[0]]} 
+                        src={product.images[productTypes.color]} 
                         alt={product.name} 
                         fill 
                         className="object-cover hover:scale-105 transition-all duration-300" />
@@ -50,7 +50,7 @@ const ProductCard = ({product}:{product:ProductType}) => {
                             name="size" 
                             id="size" 
                             className="ring ring-gray-300 rounded-md px-2 py-1"
-                            onChange={(e) => handleProductType({type: "sizes", value: e.target.value})}
+                            // onChange={(e) => handleProductType({type: "sizes", value: e.target.value})}
                             >
                             {product.sizes.map(size=>(
                                 <option key={size} value={size}>{size.toUpperCase()}</option>
